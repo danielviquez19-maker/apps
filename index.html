@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PaseoCan</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegacion principal">
+        <a class="brand" href="#inicio" aria-label="PaseoCan inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M6.8 11.7c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2Zm10.4 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2ZM12 10.2c1.2 0 2.2-1.1 2.2-2.4S13.2 5.4 12 5.4 9.8 6.5 9.8 7.8s1 2.4 2.2 2.4ZM8.8 18.6h6.4c1.6 0 2.7-1.6 2-3.1-.9-2-2.9-3.2-5.2-3.2s-4.3 1.2-5.2 3.2c-.7 1.5.4 3.1 2 3.1Z"/>
+            </svg>
+          </span>
+          <span>PaseoCan</span>
+        </a>
+
+        <nav class="nav-list">
+          <a class="nav-item active" href="#inicio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.7 12 4l8 6.7V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.3Z"/></svg>
+            <span>Inicio</span>
+          </a>
+          <a class="nav-item" href="#agenda">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2V2h-2v3H9V2H7Zm12 8H5v9h14v-9Z"/></svg>
+            <span>Agenda</span>
+          </a>
+          <a class="nav-item" href="#perros">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 8.6c.8-2.8 3.3-4.7 6.2-4.7s5.4 1.9 6.2 4.7l1.7 6.1c.9 3.2-1.5 6.4-4.8 6.4H8.9c-3.3 0-5.7-3.2-4.8-6.4l1.7-6.1Zm4.1 1.3a1.6 1.6 0 1 0-3.2 0 1.6 1.6 0 0 0 3.2 0Zm7.4 0a1.6 1.6 0 1 0-3.2 0 1.6 1.6 0 0 0 3.2 0ZM12 18c1.9 0 3.5-1.2 3.5-2.8 0-1.1-1.6-1.9-3.5-1.9s-3.5.8-3.5 1.9c0 1.6 1.6 2.8 3.5 2.8Z"/></svg>
+            <span>Perros</span>
+          </a>
+          <a class="nav-item" href="#paseadores">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 1 1 6 0 3 3 0 0 1-6 0Zm-2.8 8.1A5.8 5.8 0 0 1 12 7.8a5.8 5.8 0 0 1 5.8 5.3l.5 5.8a2 2 0 0 1-2 2.2H7.7a2 2 0 0 1-2-2.2l.5-5.8Zm10.9-2.6 2-1.5a2.4 2.4 0 1 1 1.2 1.6l-2.4 1.8-.8-1.9Z"/></svg>
+            <span>Paseadores</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="content" id="inicio">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">San Jose, Costa Rica</p>
+            <h1>Paseos listos para hoy</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-btn action-btn" type="button" id="jumpDogRegistration">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></svg>
+              Registrar perro
+            </button>
+            <button class="primary-btn action-btn" type="button" id="jumpBooking">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2V2h-2v3H9V2H7Zm12 8H5v9h14v-9Z"/></svg>
+              Reservar paseo
+            </button>
+            <div class="mode-switch" role="tablist" aria-label="Modo de uso">
+              <button class="mode-btn active" type="button" role="tab" aria-selected="true" data-mode="owner">Dueño</button>
+              <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="walker">Paseador</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="summary-grid" aria-label="Resumen">
+          <article class="summary-card next-walk">
+            <div class="summary-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11.2A3.2 3.2 0 1 1 12 6.8a3.2 3.2 0 0 1 0 6.4Z"/></svg>
+            </div>
+            <div>
+              <span class="metric-label">Proximo paseo</span>
+              <strong id="nextWalkTitle">Luna con Sofia</strong>
+              <small id="nextWalkTime">Hoy, 4:30 p.m. - Parque Francia</small>
+            </div>
+          </article>
+          <article class="summary-card">
+            <span class="metric-label">Tiempo agendado</span>
+            <strong id="totalMinutes">105 min</strong>
+            <small>Esta semana</small>
+          </article>
+          <article class="summary-card">
+            <span class="metric-label">Paseadores favoritos</span>
+            <strong>3</strong>
+            <small>Disponibles hoy</small>
+          </article>
+          <article class="summary-card">
+            <span class="metric-label" id="roleMetricLabel">Costo estimado</span>
+            <strong id="roleMetricValue">CRC 8.500</strong>
+            <small id="roleMetricHint">Para el proximo paseo</small>
+          </article>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel booking-panel" aria-labelledby="bookingTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Reserva</p>
+                <h2 id="bookingTitle">Nuevo paseo</h2>
+              </div>
+              <button class="icon-btn" type="button" id="resetBooking" aria-label="Limpiar reserva" title="Limpiar reserva">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 7.1A7 7 0 1 1 5 12H2.7A9.3 9.3 0 1 0 5.5 5.5L3 3v7h7L7.1 7.1Z"/></svg>
+              </button>
+            </div>
+
+            <form class="booking-form" id="bookingForm">
+              <label>
+                Perro
+                <select id="dogSelect" name="dog"></select>
+              </label>
+              <label>
+                Fecha
+                <input id="walkDate" name="date" type="date" required>
+              </label>
+              <label>
+                Hora
+                <input id="walkTime" name="time" type="time" required>
+              </label>
+              <label>
+                Duracion
+                <input id="duration" name="duration" type="range" min="20" max="90" step="5" value="45">
+                <span class="range-value"><span id="durationValue">45</span> min</span>
+              </label>
+              <label>
+                Paseador
+                <select id="walkerSelect" name="walker"></select>
+              </label>
+              <label>
+                Ruta
+                <select id="routeSelect" name="route">
+                  <option value="Parque Francia">Parque Francia</option>
+                  <option value="Barrio Escalante">Barrio Escalante</option>
+                  <option value="La Sabana">La Sabana</option>
+                  <option value="Rohrmoser">Rohrmoser</option>
+                </select>
+              </label>
+              <label class="form-wide">
+                Notas
+                <textarea id="notes" name="notes" rows="3" placeholder="Correa roja, evita gatos, dar agua al final"></textarea>
+              </label>
+
+              <div class="estimate-bar form-wide">
+                <div>
+                  <span class="metric-label">Total</span>
+                  <strong id="estimateTotal">CRC 5.400</strong>
+                </div>
+                <button class="primary-btn" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 16.2-3.5-3.5L4 14.2 9 19 20.5 7.5 19 6 9 16.2Z"/></svg>
+                  Reservar
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel map-panel" aria-labelledby="mapTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Ruta</p>
+                <h2 id="mapTitle">Zona recomendada</h2>
+              </div>
+              <span class="status-pill">Baja lluvia</span>
+            </div>
+            <div class="route-map" aria-label="Mapa visual de ruta">
+              <div class="street horizontal top"></div>
+              <div class="street horizontal bottom"></div>
+              <div class="street vertical left"></div>
+              <div class="street vertical right"></div>
+              <div class="park-patch">
+                <span>Parque</span>
+              </div>
+              <svg class="route-line" viewBox="0 0 500 310" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M56 238 C112 190 133 92 220 104 S333 209 434 82"/>
+              </svg>
+              <button class="map-pin pin-home" type="button" aria-label="Casa">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.7 12 4l8 6.7V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.3Z"/></svg>
+              </button>
+              <button class="map-pin pin-park" type="button" aria-label="Parque">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 0 6.2 2.4 6.2 5.8 0 4.3-6.2 11.2-6.2 11.2S5.8 13.1 5.8 8.8C5.8 5.4 8.5 3 12 3Zm0 8.2a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8Z"/></svg>
+              </button>
+              <button class="map-pin pin-walker" type="button" aria-label="Paseador">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 1 1 6 0 3 3 0 0 1-6 0Zm-2.8 8.1A5.8 5.8 0 0 1 12 7.8a5.8 5.8 0 0 1 5.8 5.3l.5 5.8a2 2 0 0 1-2 2.2H7.7a2 2 0 0 1-2-2.2l.5-5.8Z"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel" id="perros" aria-labelledby="dogsTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Perros</p>
+                <h2 id="dogsTitle">Perfiles</h2>
+              </div>
+              <button class="ghost-btn" type="button" id="openDogForm">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></svg>
+                Agregar
+              </button>
+            </div>
+            <div class="dog-list" id="dogList"></div>
+            <form class="quick-add hidden" id="dogForm">
+              <input id="newDogName" type="text" placeholder="Nombre" maxlength="18">
+              <input id="newDogBreed" type="text" placeholder="Raza o mezcla" maxlength="28">
+              <select id="newDogEnergy" aria-label="Energia">
+                <option value="Tranquilo">Tranquilo</option>
+                <option value="Activo">Activo</option>
+                <option value="Muy activo">Muy activo</option>
+              </select>
+              <button class="primary-btn" type="submit">Guardar</button>
+            </form>
+          </section>
+
+          <section class="panel" id="agenda" aria-labelledby="scheduleTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Agenda</p>
+                <h2 id="scheduleTitle">Paseos</h2>
+              </div>
+              <button class="icon-btn" type="button" id="sortSchedule" aria-label="Ordenar agenda" title="Ordenar agenda">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h2v12l3-3 1.4 1.4L8 20l-5.4-5.6L4 13l3 3V4Zm10 16h-2V8l-3 3-1.4-1.4L16 4l5.4 5.6L20 11l-3-3v12Z"/></svg>
+              </button>
+            </div>
+            <ol class="schedule-list" id="scheduleList"></ol>
+          </section>
+
+          <section class="panel walkers-panel" id="paseadores" aria-labelledby="walkersTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Paseadores</p>
+                <h2 id="walkersTitle">Disponibles</h2>
+              </div>
+              <select class="compact-select" id="walkerFilter" aria-label="Filtrar paseadores">
+                <option value="all">Todos</option>
+                <option value="small">Perros pequenos</option>
+                <option value="large">Perros grandes</option>
+                <option value="training">Entrenamiento</option>
+              </select>
+            </div>
+            <div class="walker-list" id="walkerList"></div>
+          </section>
+
+          <section class="panel walker-mode-panel" aria-labelledby="requestsTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Turno</p>
+                <h2 id="requestsTitle">Solicitudes</h2>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="availabilityToggle" checked>
+                <span>Disponible</span>
+              </label>
+            </div>
+            <div class="request-stack" id="requestStack"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <template id="dogTemplate">
+      <article class="dog-card">
+        <button class="dog-select" type="button"></button>
+      </article>
+    </template>
+
+    <template id="walkerTemplate">
+      <article class="walker-card">
+        <button class="walker-select" type="button"></button>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
